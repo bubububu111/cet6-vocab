@@ -55,7 +55,7 @@
 
 ## 核心函数速查
 
-- `loadWords()` 首次访问自动载入 `PRESET_WORDS`（内置 453 词库，A–Z 高频六级词，全部含词性/音标/例句）
+- `loadWords()` 首次访问自动载入 `PRESET_WORDS`（内置 488 词库：A–Z 高频六级词 + 近义词辨析专项组，全部含词性/音标/例句）
 - `parseLines(text)` 解析导入文本并去重（按 en），支持 2~5 字段（英文|释义|音标|例句|词性）；`importWords()` / `importFile()` / `loadPreset()` 调用它
 - `nextWord()` 展示当前词并进入下一个；`checkAnswer()` 判题，更新掌握度 + 统计；`quizPick(i)` 选择题判题
 - `normalize(s)` 判题比对：去空格标点、忽略大小写

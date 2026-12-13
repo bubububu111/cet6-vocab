@@ -26,7 +26,7 @@
 每个词条对象：
 
 ```
-{ en, cn, pos, ph, ex, type, wrong, level, streak }
+{ en, cn, pos, ph, ex, type, cat, wrong, level, streak }
 ```
 
 - `en` 英文单词（唯一标识，导入去重依据）
@@ -35,6 +35,7 @@
 - `ph` 音标（可空）
 - `ex` 例句（可空）
 - `type` 词条类型：`word` 单词 / `phrase` 短语；缺省时由 `wordType()` 自动判断（`pos` 含 `phr` 或英文含空格即视为短语）
+- `cat` 子分类（可空）：目前仅短语用 `cat:'writing'` 标记「作文短语」，其余为空字符串；老数据在 `loadWords()` 合并时由 `writingSet` 自动补齐
 - `wrong` 是否为错题（答错置 true，答对置 false）
 - `level` 掌握度：0 未掌握 / 1 学习中 / 2 已掌握
 - `streak` 连续答对次数
@@ -52,16 +53,16 @@
 | `cet6words` | 词库主数据（数组） |
 | `cet6stats` | `[{d:'YYYY-MM-DD', total, right, wrong}]` 每日练习统计 |
 | `cet6checkin` | `['YYYY-MM-DD', ...]` 打卡日期集合 |
-| `cet6presetVer` | 内置词库合并版本号（当前 `'3'`），老用户刷新时一次性补齐新增内置词条/短语，不覆盖已有数据 |
+| `cet6presetVer` | 内置词库合并版本号（当前 `'4'`），老用户刷新时一次性补齐新增内置词条/短语并补打 `cat` 标记，不覆盖已有数据 |
 | `cet6wrong` | 历史遗留键，不再读写，勿删除（兼容旧版本数据） |
 
 ## 核心函数速查
 
-- `loadWords()` 首次访问自动载入 `PRESET_WORDS`（内置 3948 个单词 + 306 条常用短语：四级基础词 + 六级核心词去重合并，单词均含词性与音标，精编词条另含例句）
+- `loadWords()` 首次访问自动载入 `PRESET_WORDS`（内置 3958 个单词 + 481 条常用短语，其中 218 条为 `cat:'writing'` 作文短语：四级基础词 + 六级核心词去重合并，单词均含词性与音标，精编词条另含例句）；老用户按 `cet6presetVer` 一次性合并新增词条，并给已存在的作文短语补打 `cat:'writing'` 标记（`writingSet`）
 - `wordType(w)` / `wordOnly(list)` / `phraseOnly(list)` 词条类型判断与单词/短语分流；`parseLines(text)` 导入时按词性 `phr.` 或英文空格自动识别短语
 - `parseLines(text)` 解析导入文本并去重（按 en），支持 2~5 字段（英文|释义|音标|例句|词性）；`importWords()` / `importFile()` / `loadPreset()` 调用它
 - `resetPool()` / `pickAll()` / `pickWrong()` / `pickWeak()` 默写池只包含单词；短语练习使用 `practicePhrases(mode, weak)` 或点击短语调用 `practiceOne(i)`
-- `renderPhrases()` 短语标签页（搜索 + 掌握度徽章，点击短语直接练习）；`resetQuizMode()` 进入短语练习前关闭选择题模式
+- `renderPhrases()` 短语标签页（搜索 + 掌握度徽章，点击短语直接练习）；`setPhraseCat(c)` / 全局变量 `phraseCat` 切换「全部短语 / 作文短语」筛选（仅保留 `cat==='writing'`），`practicePhrases()` 的练习池也尊重当前筛选；`resetQuizMode()` 进入短语练习前关闭选择题模式
 - `nextWord()` 展示当前词并进入下一个；`checkAnswer()` 判题，更新掌握度 + 统计；`quizPick(i)` 选择题判题
 - `normalize(s)` 判题比对：去空格标点、忽略大小写
 - `markRight(w)` / `markWrong(w)` 掌握度状态机（连对 3 次规则）
@@ -79,5 +80,5 @@
 3. 改动判题逻辑时，同步更新「连对 3 次 → 已掌握」规则说明（含 UI 提示 title）。
 4. 新增 localStorage 键时更新上方表格。
 5. 内置词库 `PRESET_WORDS` 格式固定为 `{en, cn, pos, ph, ex}`（短语另带 `type:'phrase'`），释义中的共同关键词越统一，词义分类效果越好；词性标注使用标准缩写（n. / v. / adj. / adv. / prep. / conj. / pron. / num. / int. / art. / phr.）。
-6. 新增短语请放入 `PRESET_PHRASES`（格式 `{en, cn, pos:'phr.', ph, ex, type:'phrase'}`），不要混入单词数组；短语与单词的掌握度、错题、统计共用同一套数据。
+6. 新增短语请放入 `PRESET_PHRASES`（格式 `{en, cn, pos:'phr.', ph, ex, type:'phrase'}`，作文短语另加 `cat:'writing'`），不要混入单词数组；若新增作文短语与已有短语重复，已存在的那条会在 `loadWords()` 合并时由 `writingSet` 自动补打 `cat` 标记；短语与单词的掌握度、错题、统计共用同一套数据。新增内置词条后须同步把 `cet6presetVer` 加一（比较处与 setItem 处两处都要改），老用户才会自动合并。
 7. 不要在 HTML 中插入第三方统计 / CDN 脚本。

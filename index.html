@@ -134,6 +134,11 @@
         <div class="box">
             <h4 style="margin-bottom:4px">📝 六级常考短语（共 <span id="phraseCount">0</span> 条）</h4>
             <div class="sub">常用动词短语、介词短语与固定搭配；点击任意短语可直接进入默写</div>
+            <div class="tool-row" style="margin-top:4px">
+                <button id="fcatAll" class="btn-blue" onclick="setPhraseCat('all')">全部短语</button>
+                <button id="fcatWriting" class="btn-gray" onclick="setPhraseCat('writing')">✍️ 作文短语</button>
+                <span id="phraseNote" class="sub" style="align-self:center"></span>
+            </div>
             <div class="tool-row">
                 <button class="btn-green" onclick="practicePhrases(0,false)">看英文 → 写中文</button>
                 <button class="btn-green" onclick="practicePhrases(1,false)">看中文 → 写英文</button>
@@ -173,7 +178,7 @@
     </div>
 
 <script>
-// ================= 内置词库（3958 词 + 296 条常考短语） =================
+// ================= 内置词库（3958 词 + 481 条常考短语，其中 218 条作文短语） =================
 const PRESET_WORDS = [
     {en:'abandon', cn:'放弃；抛弃', pos:'v.', ph:'əˈbændən', ex:'He abandoned the plan.'},
     {en:'abolish', cn:'废除；取消', pos:'v.', ph:'əˈbɒlɪʃ', ex:'Slavery was abolished in 1865.'},
@@ -4137,7 +4142,7 @@ const PRESET_WORDS = [
 
 // ================= 内置常考短语 =================
 const PRESET_PHRASES = [
-    {"en":"account for","cn":"解释；占（比例）","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"account for","cn":"解释；占（比例）","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"adapt to","cn":"适应","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"adhere to","cn":"坚持；遵守","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"adjust to","cn":"适应；调整","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4148,7 +4153,7 @@ const PRESET_PHRASES = [
     {"en":"apply for","cn":"申请","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"apply to","cn":"适用于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"approve of","cn":"赞成；批准","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"as a result","cn":"结果；因此","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"as a result","cn":"结果；因此","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"as a whole","cn":"总体上","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"at all costs","cn":"不惜一切代价","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"at intervals","cn":"不时；间隔地","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4156,32 +4161,32 @@ const PRESET_PHRASES = [
     {"en":"at the expense of","cn":"以…为代价","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"at the mercy of","cn":"任凭…摆布","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"attribute to","cn":"把…归因于","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"be aware of","cn":"意识到","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"be aware of","cn":"意识到","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"bear in mind","cn":"牢记","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"break down","cn":"分解；出故障；崩溃","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"break out","cn":"爆发","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"break through","cn":"突破","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"bring about","cn":"引起；带来","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"bring about","cn":"引起；带来","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"bring up","cn":"抚养；提出","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"build up","cn":"建立；增强","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"by means of","cn":"通过；借助","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"by no means","cn":"决不","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"by no means","cn":"决不","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"call for","cn":"需要；呼吁","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"call off","cn":"取消","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"carry out","cn":"执行；实施","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"catch up with","cn":"赶上","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"come up with","cn":"想出；提出","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"come up with","cn":"想出；提出","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"compete with","cn":"与…竞争","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"comply with","cn":"遵守；服从","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"concentrate on","cn":"专注于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"consist of","cn":"由…组成","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"contribute to","cn":"有助于；促成","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"contribute to","cn":"有助于；促成","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"cut down","cn":"削减；砍倒","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"depend on","cn":"依靠；取决于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"die out","cn":"灭绝；消失","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"distinguish between","cn":"区分","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"draw up","cn":"起草；制定","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"due to","cn":"由于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"due to","cn":"由于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"end up","cn":"最终成为；以…告终","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"engage in","cn":"从事；参与","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"except for","cn":"除…之外","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4189,9 +4194,9 @@ const PRESET_PHRASES = [
     {"en":"focus on","cn":"专注于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"get rid of","cn":"摆脱；去除","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"give in","cn":"屈服；让步","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"give rise to","cn":"引起；导致","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"give rise to","cn":"引起；导致","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"go through","cn":"经历；仔细检查","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"in addition to","cn":"除…之外（还）","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"in addition to","cn":"除…之外（还）","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"in advance","cn":"提前","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in charge of","cn":"负责；掌管","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in contrast to","cn":"与…形成对比","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4199,8 +4204,8 @@ const PRESET_PHRASES = [
     {"en":"in light of","cn":"鉴于；根据","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in place of","cn":"代替","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in response to","cn":"回应","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"in terms of","cn":"就…而言","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"in the long run","cn":"从长远看","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"in terms of","cn":"就…而言","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in the long run","cn":"从长远看","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"in vain","cn":"徒劳；白费","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"keep up with","cn":"跟上","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"lead to","cn":"导致；引起","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4208,19 +4213,19 @@ const PRESET_PHRASES = [
     {"en":"make up for","cn":"弥补","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"make use of","cn":"利用","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"on behalf of","cn":"代表","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"on the contrary","cn":"相反","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"on the whole","cn":"总体上","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"on the contrary","cn":"相反","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on the whole","cn":"总体上","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"pay attention to","cn":"注意","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"put up with","cn":"忍受","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"refer to","cn":"提到；参考","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"regardless of","cn":"不管；不顾","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"regardless of","cn":"不管；不顾","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"rely on","cn":"依靠；依赖","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"result from","cn":"由…引起","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"result in","cn":"导致；造成","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"result from","cn":"由…引起","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"result in","cn":"导致；造成","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"set up","cn":"建立；设置","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"stand out","cn":"突出；显眼","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"subject to","cn":"受…影响；取决于","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"take advantage of","cn":"利用","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"take advantage of","cn":"利用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"take into account","cn":"考虑到","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"take on","cn":"承担；呈现","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"take over","cn":"接管；接手","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4243,7 +4248,7 @@ const PRESET_PHRASES = [
     {"en":"answer for","cn":"对…负责","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"anything but","cn":"决不","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"as far as","cn":"就…而言；远至","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"as for","cn":"至于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"as for","cn":"至于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"as if","cn":"好像","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"as long as","cn":"只要","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"as soon as","cn":"一…就","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4259,7 +4264,7 @@ const PRESET_PHRASES = [
     {"en":"at stake","cn":"处于危险中","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"at the same time","cn":"同时","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"at times","cn":"有时","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"attach importance to","cn":"重视","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"attach importance to","cn":"重视","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"be bound to","cn":"必定；一定会","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"be capable of","cn":"能够","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"be concerned about","cn":"关心；担心","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4267,7 +4272,7 @@ const PRESET_PHRASES = [
     {"en":"be exposed to","cn":"暴露于；接触","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"be familiar with","cn":"熟悉","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"be immune to","cn":"不受…影响","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"be inclined to","cn":"倾向于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"be inclined to","cn":"倾向于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"be involved in","cn":"参与；涉及","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"be liable to","cn":"易于；有…倾向","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"be opposed to","cn":"反对","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4279,7 +4284,7 @@ const PRESET_PHRASES = [
     {"en":"by accident","cn":"偶然","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"by all means","cn":"务必；当然可以","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"by chance","cn":"偶然","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"by contrast","cn":"相比之下","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"by contrast","cn":"相比之下","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"by far","cn":"到目前为止；远远","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"by virtue of","cn":"凭借；由于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"come across","cn":"偶然遇到","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4325,7 +4330,7 @@ const PRESET_PHRASES = [
     {"en":"impose on","cn":"强加于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in accordance with","cn":"依照；与…一致","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in case of","cn":"万一；如果发生","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"in comparison with","cn":"与…相比","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"in comparison with","cn":"与…相比","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"in conflict with","cn":"与…冲突","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in consequence of","cn":"由于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in detail","cn":"详细地","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4339,14 +4344,14 @@ const PRESET_PHRASES = [
     {"en":"in proportion to","cn":"与…成比例","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in regard to","cn":"关于","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in relation to","cn":"与…有关","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"in short","cn":"简言之","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"in short","cn":"简言之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"in spite of","cn":"尽管","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in the event of","cn":"万一发生","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in the face of","cn":"面对","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in the first place","cn":"首先","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in the meantime","cn":"与此同时","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"in the wake of","cn":"随着…而来","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"in view of","cn":"鉴于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"in view of","cn":"鉴于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"keep in mind","cn":"牢记","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"keep pace with","cn":"与…同步","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"lay off","cn":"解雇","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4357,7 +4362,7 @@ const PRESET_PHRASES = [
     {"en":"look up to","cn":"尊敬","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"make sense","cn":"有意义；讲得通","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"make sure","cn":"确保","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"make the most of","cn":"充分利用","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"make the most of","cn":"充分利用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"make up","cn":"组成；编造；弥补","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"mix up","cn":"混淆","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"no doubt","cn":"无疑","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4367,20 +4372,20 @@ const PRESET_PHRASES = [
     {"en":"on average","cn":"平均","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"on condition that","cn":"条件是","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"on purpose","cn":"故意","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"on the basis of","cn":"根据","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"on the basis of","cn":"根据","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"on the spot","cn":"当场","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"on the verge of","cn":"濒临","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"once and for all","cn":"一劳永逸","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"other than","cn":"除…之外","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"out of date","cn":"过时","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"out of the question","cn":"不可能","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"owing to","cn":"由于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"owing to","cn":"由于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"participate in","cn":"参与","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"persist in","cn":"坚持","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"prior to","cn":"在…之前","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"provide with","cn":"提供","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"put aside","cn":"搁置；储蓄","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"put forward","cn":"提出","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"put forward","cn":"提出","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"put off","cn":"推迟","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"put out","cn":"熄灭；扑灭","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"put up","cn":"建造；张贴","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4416,8 +4421,8 @@ const PRESET_PHRASES = [
     {"en":"take shape","cn":"成形","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"take turns","cn":"轮流","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"tear down","cn":"拆除","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"tend to","cn":"倾向于","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"thanks to","cn":"多亏；由于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"tend to","cn":"倾向于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"thanks to","cn":"多亏；由于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"think over","cn":"仔细考虑","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"throw light on","cn":"阐明","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"touch on","cn":"谈及","pos":"phr.","ph":"","ex":"","type":"phrase"},
@@ -4428,13 +4433,200 @@ const PRESET_PHRASES = [
     {"en":"wait on","cn":"服务；招待","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"ward off","cn":"避开；防止","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"watch out for","cn":"当心","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"with regard to","cn":"关于","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"with respect to","cn":"关于；至于","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"with regard to","cn":"关于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"with respect to","cn":"关于；至于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
     {"en":"without doubt","cn":"毫无疑问","pos":"phr.","ph":"","ex":"","type":"phrase"},
     {"en":"work on","cn":"从事；致力于","pos":"phr.","ph":"","ex":"","type":"phrase"},
-    {"en":"wrap up","cn":"结束；完成","pos":"phr.","ph":"","ex":"","type":"phrase"}
+    {"en":"wrap up","cn":"结束；完成","pos":"phr.","ph":"","ex":"","type":"phrase"},
+    {"en":"from my perspective","cn":"在我看来","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as far as I am concerned","cn":"就我而言","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in my opinion","cn":"在我看来","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in my view","cn":"在我看来","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"personally speaking","cn":"就个人而言","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it goes without saying that","cn":"不言而喻","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"there is no doubt that","cn":"毫无疑问","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is widely acknowledged that","cn":"人们普遍认为","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is universally accepted that","cn":"人们普遍认为","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is generally believed that","cn":"人们普遍认为","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a growing number of","cn":"越来越多的","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"an increasing number of","cn":"越来越多的","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"there is a growing tendency to","cn":"有越来越多的趋势","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"when it comes to","cn":"当谈及；就…而言","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"with the development of","cn":"随着…的发展","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"with the advancement of","cn":"随着…的进步","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in recent years","cn":"近年来","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in contemporary society","cn":"在当今社会","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in modern society","cn":"在现代社会","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as is known to all","cn":"众所周知","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is a common phenomenon that","cn":"…是普遍现象","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"attach great importance to","cn":"高度重视","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"lay emphasis on","cn":"强调","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"lay stress on","cn":"强调","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"put emphasis on","cn":"强调","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"place emphasis on","cn":"强调","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"play a key role in","cn":"在…中起关键作用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"play an important role in","cn":"在…中起重要作用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"play a vital role in","cn":"在…中起至关重要的作用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"play a significant role in","cn":"在…中起重要作用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be of great importance","cn":"非常重要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be of vital importance","cn":"至关重要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be of significance","cn":"有重要意义","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be of great significance","cn":"具有重大意义","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make a contribution to","cn":"对…做贡献","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make contributions to","cn":"对…做贡献","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"have a profound impact on","cn":"对…有深远影响","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"exert a great influence on","cn":"对…施加巨大影响","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"have a significant effect on","cn":"对…有显著影响","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be responsible for","cn":"对…负责；是…的原因","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be attributed to","cn":"归因于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"attribute ... to ...","cn":"把…归因于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"owe ... to ...","cn":"把…归功于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"give priority to","cn":"优先考虑","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"take priority over","cn":"优先于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be second to none","cn":"首屈一指","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be second only to","cn":"仅次于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be indispensable to","cn":"对…不可或缺","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be essential to","cn":"对…至关重要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be crucial to","cn":"对…至关重要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as a result of","cn":"由于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in consequence","cn":"因此","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it stands to reason that","cn":"…是合乎情理的","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be to blame for","cn":"应对…负责","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on the one hand","cn":"一方面","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on the other hand","cn":"另一方面","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"for one thing","cn":"一方面","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"for another","cn":"另一方面","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in contrast","cn":"相比之下","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in sharp contrast to","cn":"与…形成鲜明对比","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"compared with","cn":"与…相比","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"differ from","cn":"与…不同","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be different from","cn":"与…不同","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be similar to","cn":"与…相似","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"have something in common","cn":"有共同之处","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"what's more","cn":"而且","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in addition","cn":"此外","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"last but not least","cn":"最后但同样重要的是","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"first of all","cn":"首先","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"to begin with","cn":"首先","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"above all","cn":"最重要的是","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"first and foremost","cn":"首要的是","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"more importantly","cn":"更重要的是","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"what's worse","cn":"更糟糕的是","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"worse still","cn":"更糟的是","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"not to mention","cn":"更不用说","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"all in all","cn":"总而言之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in a word","cn":"总之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in conclusion","cn":"总之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"to sum up","cn":"总之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in summary","cn":"总之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"to conclude","cn":"总之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in brief","cn":"简言之","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"taking everything into account","cn":"综合考虑","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"all things considered","cn":"综合考虑","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"from the above analysis","cn":"综上所述","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in the final analysis","cn":"归根结底","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"to some extent","cn":"在某种程度上","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"to a large extent","cn":"在很大程度上","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"to a great extent","cn":"在很大程度上","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in many respects","cn":"在许多方面","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in some respects","cn":"在某些方面","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"by and large","cn":"大体上","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"generally speaking","cn":"一般来说","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"strictly speaking","cn":"严格来说","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in the short term","cn":"从短期来看","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in the near future","cn":"在不久的将来","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"ahead of time","cn":"提前","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be likely to","cn":"可能","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be apt to","cn":"易于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be prone to","cn":"易于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be in a position to","cn":"能够","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be willing to","cn":"愿意","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be reluctant to","cn":"不情愿","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"get used to","cn":"习惯于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be accustomed to","cn":"习惯于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be committed to","cn":"致力于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"devote oneself to","cn":"致力于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"dedicate oneself to","cn":"致力于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"center on","cn":"集中于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be absorbed in","cn":"全神贯注于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"immerse oneself in","cn":"沉浸于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make full use of","cn":"充分利用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a variety of","cn":"各种各样的","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a wide range of","cn":"各种各样的","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a wealth of","cn":"大量的","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a host of","cn":"许多","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a great deal of","cn":"大量","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a large quantity of","cn":"大量","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a large number of","cn":"许多","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"the majority of","cn":"大多数","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be rich in","cn":"富含","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"based on","cn":"根据","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in the light of","cn":"鉴于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"take ... into account","cn":"考虑到","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"take ... into consideration","cn":"考虑到","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as to","cn":"至于","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is necessary to","cn":"有必要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is essential to","cn":"至关重要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is crucial to","cn":"至关重要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is imperative that","cn":"…是当务之急","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"there is an urgent need to","cn":"迫切需要","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is high time that","cn":"是…的时候了","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"under no circumstances","cn":"决不","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"in no case","cn":"决不","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on no account","cn":"决不","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"witness a sharp increase","cn":"见证急剧增长","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"see a steady rise","cn":"稳步上升","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"experience a decline","cn":"经历下降","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on the rise","cn":"在上升","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on the increase","cn":"在增加","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"on the decline","cn":"在下降","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be on the decrease","cn":"在减少","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"remain stable","cn":"保持稳定","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"level off","cn":"趋于平稳","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make efforts to","cn":"努力","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make an effort to","cn":"努力","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"spare no effort to","cn":"不遗余力","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"go to great lengths to","cn":"竭尽全力","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"do one's utmost to","cn":"竭尽全力","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make headway","cn":"取得进展","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make strides","cn":"取得长足进步","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"come a long way","cn":"取得很大进展","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"bear fruit","cn":"取得成果","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"pay off","cn":"取得回报","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make a difference","cn":"有影响；起作用","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make sense of","cn":"理解","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"take ... for granted","cn":"把…视为理所当然","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be well worth doing","cn":"很值得做","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be of benefit to","cn":"对…有益","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be beneficial to","cn":"对…有益","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"do good to","cn":"对…有益","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be detrimental to","cn":"对…有害","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"pose a threat to","cn":"对…构成威胁","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"do harm to","cn":"对…有害","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be conscious of","cn":"意识到","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be alive to","cn":"意识到","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be ignorant of","cn":"不知道","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"be indifferent to","cn":"对…漠不关心","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"turn a blind eye to","cn":"对…视而不见","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"turn a deaf ear to","cn":"对…充耳不闻","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"point out","cn":"指出","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"lay the foundation for","cn":"为…奠定基础","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"pave the way for","cn":"为…铺平道路","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"set the stage for","cn":"为…创造条件","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"equip ... with ...","cn":"使…具备…","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"enable ... to do","cn":"使…能够做","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"make it possible to","cn":"使…成为可能","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"according to","cn":"根据","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as shown in the table","cn":"如表所示","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as can be seen","cn":"可以看出","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"a growing body of evidence","cn":"越来越多的证据","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"research has shown that","cn":"研究表明","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"as the saying goes","cn":"俗话说","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"},
+    {"en":"it is reported that","cn":"据报道","pos":"phr.","ph":"","ex":"","type":"phrase","cat":"writing"}
 ];
 PRESET_WORDS.push(...PRESET_PHRASES);
+// 作文短语集合（按英文小写匹配），用于给老数据中已存在的短语补打 cat 标记
+const writingSet = new Set(PRESET_PHRASES.filter(p => p.cat === 'writing').map(p => p.en.toLowerCase()));
 
 // ================= 数据与状态 =================
 const todayStrFrom = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
@@ -4454,15 +4646,17 @@ function loadWords(){
         return PRESET_WORDS.map(w => ({...w, type: wordType(w), wrong:false, level:0, streak:0}));
     }
     const list = (JSON.parse(localStorage.getItem('cet6words')) || []).map(w => ({
-        en:w.en, cn:w.cn, pos:w.pos || '', ph:w.ph || '', ex:w.ex || '', type: wordType(w), wrong:!!w.wrong, level:w.level || 0, streak:w.streak || 0
+        en:w.en, cn:w.cn, pos:w.pos || '', ph:w.ph || '', ex:w.ex || '', cat:w.cat || '', type: wordType(w), wrong:!!w.wrong, level:w.level || 0, streak:w.streak || 0
     }));
     // 一次性合并新增的内置词条，老用户刷新后自动补齐，不覆盖已有数据
-    if(localStorage.getItem('cet6presetVer') !== '3'){
+    if(localStorage.getItem('cet6presetVer') !== '4'){
         const have = new Set(list.map(w => w.en.toLowerCase()));
         PRESET_WORDS.forEach(p => {
             if(!have.has(p.en.toLowerCase())) list.push({...p, type: wordType(p), wrong:false, level:0, streak:0});
         });
-        localStorage.setItem('cet6presetVer', '3');
+        // 给已存在的常用作文短语打上 cat 标记（老数据里这些短语没有 cat 字段）
+        list.forEach(w => { if(writingSet.has(w.en.toLowerCase())) w.cat = 'writing'; });
+        localStorage.setItem('cet6presetVer', '4');
         localStorage.setItem('cet6words', JSON.stringify(list));
     }
     return list;
@@ -4474,6 +4668,7 @@ let mode = 0; //0英→中，1中→英
 let currentPool = [...wordList];
 let currentWord = null;
 let quizOn = false;
+let phraseCat = 'all'; //短语子分类筛选：all 全部 / writing 作文短语
 
 function saveData(){
     localStorage.setItem('cet6words', JSON.stringify(wordList));
@@ -4651,8 +4846,9 @@ function resetQuizMode(){
 
 function practicePhrases(m, weak){
     let pool = phraseOnly(wordList);
+    if(phraseCat === 'writing') pool = pool.filter(w => w.cat === 'writing');
     if(weak) pool = pool.filter(w => (w.level || 0) < 2);
-    if(!pool.length){ alert(weak ? '暂无未掌握短语' : '暂无短语，请先载入内置词库'); return; }
+    if(!pool.length){ alert(weak ? '暂无未掌握短语' : (phraseCat === 'writing' ? '暂无作文短语' : '暂无短语，请先载入内置词库')); return; }
     currentPool = pool;
     shuffle(currentPool);
     nowIndex = 0;
@@ -4920,12 +5116,22 @@ function renderBook(){
         + (items.length > bkLimit ? `<button class="btn-blue" style="width:100%;margin-top:10px" onclick="moreBook()">显示更多（还有 ${items.length - bkLimit} 个）</button>` : '');
 }
 
+function setPhraseCat(c){
+    phraseCat = c;
+    document.getElementById('fcatAll').className = c === 'all' ? 'btn-blue' : 'btn-gray';
+    document.getElementById('fcatWriting').className = c === 'writing' ? 'btn-blue' : 'btn-gray';
+    renderPhrases();
+}
 function renderPhrases(){
     const kw = (document.getElementById('phraseSearch').value || '').trim().toLowerCase();
     const all = phraseOnly(wordList);
+    const writingCount = all.filter(w => w.cat === 'writing').length;
+    const note = document.getElementById('phraseNote');
+    if(note) note.innerText = phraseCat === 'writing' ? `（作文短语 ${writingCount} 条）` : '';
     const items = [];
     wordList.forEach((w, i) => {
         if(wordType(w) !== 'phrase') return;
+        if(phraseCat === 'writing' && w.cat !== 'writing') return;
         if(kw && !w.en.toLowerCase().includes(kw) && !w.cn.includes(kw)) return;
         items.push([w, i]);
     });

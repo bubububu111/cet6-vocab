@@ -63,7 +63,7 @@
 - `parseLines(text)` 解析导入文本并去重（按 en），支持 2~5 字段（英文|释义|音标|例句|词性）；`importWords()` / `importFile()` / `loadPreset()` 调用它
 - `resetPool()` / `pickAll()` / `pickWrong()` / `pickWeak()` 默写池只包含单词；短语练习使用 `practicePhrases(mode, weak)` 或点击短语调用 `practiceOne(i)`
 - `renderPhrases()` 短语标签页（搜索 + 掌握度徽章，点击短语直接练习）；`setPhraseCat(c)` / 全局变量 `phraseCat` 切换「全部短语 / 作文短语」筛选（仅保留 `cat==='writing'`），`practicePhrases()` 的练习池也尊重当前筛选；`resetQuizMode()` 进入短语练习前关闭选择题模式
-- `nextWord()` 展示当前词并进入下一个；`checkAnswer()` 判题，更新掌握度 + 统计；`quizPick(i)` 选择题判题
+- `renderCard(w)` 渲染默写卡片（共用）；`nextWord()` 进入下一个并循环；`prevWord()` 回看上一个词并在结果区用 `💡` 显示其完整答案（一轮结束 / 循环到末尾后均可使用）；`checkAnswer()` 判题，更新掌握度 + 统计；`quizPick(i)` 选择题判题；全局支持 ← / → 方向键切换上一个 / 下一个（输入框聚焦时不拦截，不影响光标）
 - `normalize(s)` 判题比对：去空格标点、忽略大小写
 - `markRight(w)` / `markWrong(w)` 掌握度状态机（连对 3 次规则）
 - `keysOf()` / `buildClusters()` / `synonymsOf()` 同义词归类：释义按标点拆关键词并去掉“的/地/得”等尾缀，**按每个共同词义独立成组**（倒排索引，不用并查集，避免词义链式传递把全库连成一组）；`buildClusters()` 返回 `{label, words}` 并按词组大小排序，`synonymsOf(w)` 返回与某词共享任一义项的全部词

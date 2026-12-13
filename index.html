@@ -98,7 +98,8 @@
         <div id="quizBox"></div>
         <div class="tool-row">
             <button class="btn-blue" onclick="checkAnswer()">提交答案</button>
-            <button onclick="nextWord()">下一个</button>
+            <button onclick="prevWord()">⬅️ 上一个</button>
+            <button onclick="nextWord()">下一个 ➡️</button>
             <button onclick="toggleSync()">🔗 同义词</button>
             <button onclick="speakWord()">🔊 朗读</button>
         </div>
@@ -4868,15 +4869,7 @@ function practiceOne(i){
     nextWord();
 }
 
-function nextWord(){
-    if(currentPool.length === 0){
-        currentWord = null;
-        document.getElementById('showWord').innerHTML = '✅ 本轮默写完成';
-        document.getElementById('quizBox').innerHTML = '';
-        return;
-    }
-    const w = currentPool[nowIndex];
-    currentWord = w;
+function renderCard(w){
     const card = document.getElementById('showWord');
     // 看英文时显示音标+词性；看中文时只显示词性（避免音标剧透拼写）
     const sub = mode === 0 ? [w.ph, w.pos].filter(Boolean).join(' · ') : w.pos || '';
@@ -4886,9 +4879,49 @@ function nextWord(){
     document.getElementById('resultText').innerText = '';
     document.getElementById('syncBox').style.display = 'none';
     if(quizOn) renderQuiz();
+}
+
+// 展示某个词的完整答案（用于回看复习）
+function revealAnswer(w){
+    const resDom = document.getElementById('resultText');
+    resDom.className = 'result';
+    resDom.innerText = `💡 ${w.en}${w.pos ? ' (' + w.pos + ')' : ''} —— ${w.cn}${w.ex ? '　例：' + w.ex : ''}`;
+}
+
+function nextWord(){
+    if(currentPool.length === 0){
+        currentWord = null;
+        document.getElementById('showWord').innerHTML = '✅ 本轮默写完成';
+        document.getElementById('quizBox').innerHTML = '';
+        return;
+    }
+    const w = currentPool[nowIndex];
+    currentWord = w;
+    renderCard(w);
     nowIndex++;
     if(nowIndex >= currentPool.length) nowIndex = 0;
 }
+
+// 上一个：回看刚默写过的词，并显示其答案（一轮结束 / 循环到末尾后均可使用）
+function prevWord(){
+    if(currentPool.length === 0){ alert('请先开始默写'); return; }
+    let cur = currentPool.indexOf(currentWord);
+    if(cur < 0) cur = nowIndex; // 当前无展示词时，以 nowIndex 为基准回退
+    const i = (cur - 1 + currentPool.length) % currentPool.length;
+    const w = currentPool[i];
+    currentWord = w;
+    renderCard(w);
+    revealAnswer(w);
+    nowIndex = (i + 1) % currentPool.length;
+}
+
+// 键盘快捷键：← 上一个 / → 下一个（在输入框/文本域中打字时不拦截，避免影响光标移动）
+document.addEventListener('keydown', e => {
+    const ae = document.activeElement;
+    if(ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) return;
+    if(e.key === 'ArrowLeft'){ e.preventDefault(); prevWord(); }
+    else if(e.key === 'ArrowRight'){ e.preventDefault(); nextWord(); }
+});
 
 // 判题：去掉空格、标点，忽略大小写
 function normalize(s){

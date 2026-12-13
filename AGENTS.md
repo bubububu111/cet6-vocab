@@ -31,7 +31,7 @@
 
 - `en` 英文单词（唯一标识，导入去重依据）
 - `cn` 中文释义（可含多个义项，用 `；` 分隔，同义词归类依赖它）
-- `pos` 词性标注（可空）：`n.` `v.` `adj.` `adv.` `prep.` `conj.` `pron.` `num.` `phr.`，兼类用 `v./n.` 等
+- `pos` 词性标注（可空）：`n.` `v.` `adj.` `adv.` `prep.` `conj.` `pron.` `num.` `int.` `art.` `phr.`，兼类用 `v./n.` 等
 - `ph` 音标（可空）
 - `ex` 例句（可空）
 - `wrong` 是否为错题（答错置 true，答对置 false）
@@ -51,19 +51,21 @@
 | `cet6words` | 词库主数据（数组） |
 | `cet6stats` | `[{d:'YYYY-MM-DD', total, right, wrong}]` 每日练习统计 |
 | `cet6checkin` | `['YYYY-MM-DD', ...]` 打卡日期集合 |
+| `cet6presetVer` | 内置词库合并版本号（当前 `'2'`），老用户刷新时一次性补齐新增内置词条，不覆盖已有数据 |
 | `cet6wrong` | 历史遗留键，不再读写，勿删除（兼容旧版本数据） |
 
 ## 核心函数速查
 
-- `loadWords()` 首次访问自动载入 `PRESET_WORDS`（内置 488 词库：A–Z 高频六级词 + 近义词辨析专项组，全部含词性/音标/例句）
+- `loadWords()` 首次访问自动载入 `PRESET_WORDS`（内置 2485 词：完整 CET-6 词表 2345 词 + 原有 488 条精编词条去重合并，全部含词性与音标，精编词条另含例句）
 - `parseLines(text)` 解析导入文本并去重（按 en），支持 2~5 字段（英文|释义|音标|例句|词性）；`importWords()` / `importFile()` / `loadPreset()` 调用它
 - `nextWord()` 展示当前词并进入下一个；`checkAnswer()` 判题，更新掌握度 + 统计；`quizPick(i)` 选择题判题
 - `normalize(s)` 判题比对：去空格标点、忽略大小写
 - `markRight(w)` / `markWrong(w)` 掌握度状态机（连对 3 次规则）
-- `keysOf()` / `related()` / `buildClusters()` / `groupLabel()` 同义词归类：释义按标点拆关键词，关键词相同或互相包含（长度 ≥2）即视为同义，用并查集聚类
+- `keysOf()` / `buildClusters()` / `synonymsOf()` 同义词归类：释义按标点拆关键词并去掉“的/地/得”等尾缀，**按每个共同词义独立成组**（倒排索引，不用并查集，避免词义链式传递把全库连成一组）；`buildClusters()` 返回 `{label, words}` 并按词组大小排序，`synonymsOf(w)` 返回与某词共享任一义项的全部词
+- `renderClusters()` 词义分类视图（搜索 + 每批 120 组懒加载）；`searchCls()` / `moreCls()` 搜索与加载更多；`showBookSyn(i)` 单词本点击单词查看同义词
 - `recordStat(ok)` 记录每日统计与打卡；`streakDays()` 连续打卡天数；`renderHeat()` 30 天热力图（绿≥80% 蓝≥50% 橙≥20% 红<20%）
 - `speak(en)` Web Speech 朗读；`speakIdx(i)` 按词库索引朗读
-- `renderBook()` 单词本（搜索 + 掌握度徽章）；`renderClusters()` 词义分类视图
+- `renderBook()` 单词本（搜索 + 掌握度徽章；点击任意单词显示同义词）
 - `esc(s)` 所有插入 innerHTML 的词条字段必须经过它转义
 
 ## 修改约定
